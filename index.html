@@ -20,7 +20,7 @@ h1{font:700 40px Georgia,serif;margin:0;color:var(--a)}p{margin:2px;max-width:38
 </style></head><body>
 <div id="gate" class="o on" style="z-index:9"><h1>The Last Lift</h1><p id="gm">Dimainkan mendatar dan layar penuh.</p><button id="rot">Putar layar</button></div>
 <div id="menu" class="o on"><h1>THE LAST LIFT</h1><button id="play">PLAY</button></div>
-<div id="pre" class="o"><h1>Pengaturan</h1><label>Grafik <select id="q"><option value="0">Rendah</option><option value="1" selected>Sedang</option><option value="2">Tinggi</option></select></label><label>Resolusi <input id="res" type="range" min="5" max="20" value="13"></label><label>Bayangan <select id="shq"><option value="0">Mati</option><option value="512">Rendah</option><option value="1024">Tinggi</option></select></label><label>Sensitivitas <input id="sens" type="range" min="2" max="12" value="6"></label><label><input id="calm" type="checkbox"> Kurangi kedipan</label><p>Selamatkan 10 manusia. Perhatikan bayangan, kaca kiri, gerakan, dan jawaban.</p><div><button id="back">Kembali</button> <button id="go" style="background:#7a1d12">Mulai</button></div></div>
+<div id="pre" class="o"><h1>Pengaturan</h1><label>Grafik <select id="q"><option value="0">Rendah</option><option value="1" selected>Sedang</option><option value="2">Tinggi</option></select></label><label>Resolusi <input id="res" type="range" min="5" max="20" value="13"></label><label>Bayangan <select id="shq"><option value="0">Mati</option><option value="512">Rendah</option><option value="1024">Tinggi</option></select></label><label>Sensitivitas <input id="sens" type="range" min="2" max="12" value="6"></label><label><input id="calm" type="checkbox"> Kurangi kedipan</label><p>Selamatkan 10 manusia. Perhatikan bayangan, kaca kiri, gerakan, dan pola teks jawaban.</p><div><button id="back">Kembali</button> <button id="go" style="background:#7a1d12">Mulai</button></div></div>
 <div id="warn" class="o"><h1>PERINGATAN</h1><p>Game ini berisi lampu yang berkedip, suara yang keras, dan visual yang mengejutkan. Jangan lanjutkan jika Anda sensitif terhadap cahaya berkedip.</p><div><button id="wb">Kembali</button> <button id="ok" style="background:#7a1d12">Saya mengerti</button></div></div>
 <div id="blk"></div><audio id="bgm" src="horor-trailer.mp3" loop preload="auto"></audio><audio id="amb" src="horor-background.mp3" loop preload="auto"></audio>
 <div id="pause" class="o"><h1>Jeda</h1><button id="resume">Lanjutkan</button><button class="re">Ke menu</button></div>
@@ -113,20 +113,43 @@ for(let i=0;i<6+n%5;i++){const a=i*1.7+n,c=new T.CatmullRomCurve3([V(0,-.1,-.15)
 const lt=new T.PointLight(col,1.4,3);lt.position.set(0,-.3,.5);g.add(lt);g.userData.puffs=puffs;S.add(g);return mon=g}
 function wriggle(t){mon.userData.puffs.forEach((m,i)=>{m.material.rotation=t*(i%2?.7:-.5);m.scale.setScalar((.45+i%5*.14)*(1+Math.sin(t*5+i)*.18))})}
 // anomali: [nama, ciri, petunjuk]
-const AN=[['Sang Pantulan','mlag','Pantulannya tidak mengikuti gerakan tangannya.'],['Sang Pengulang','repeat','Mengulang kalimat pengunjung sebelumnya.'],['Si Tak Berkedip','noblink','Matanya tidak pernah berkedip.'],['Si Tertinggal','delay','Kedua kakinya melangkah bersamaan.'],['Si Pelupa','forget','Namanya berubah saat ditanya lagi.'],['Sang Pengamat','stare','Kepalanya terus menatap kamera keamanan.'],['Bayangan Terbalik','shdir','Bayangannya jatuh ke arah yang salah.'],['Si Bisu','mute','Mulutnya bergerak tanpa suara.'],['Si Akrab','familiar','Mengaku mengenal Anda.'],['Penumpang Kedua','shtwo','Ia punya dua bayangan.'],['Si Hampa','noshadow','Tidak punya bayangan.'],['Si Tak Tampak','nomirror','Tidak ada pantulan di kaca.'],['Sang Peluncur','glide','Bergerak tanpa melangkah.'],['Si Pengganti','swap','Warna bajunya berubah.'],['Si Tumbuh','grow','Tubuhnya perlahan meninggi.'],['Sang Bertanduk','horn','Bayangannya bertanduk.'],['Lantai Mustahil','floor','Ingin ke lantai yang tidak ada.'],['Sang Peramal','future','Mengingat hal yang belum terjadi.'],['Leher Putar','twist','Kepalanya sesekali berputar penuh.'],['Suara Ganda','pitch','Suaranya berubah saat mengulang.']];
+const AN=[['Sang Pantulan','mlag','Pantulannya tidak mengikuti gerakan tangannya.'],['Sang Pengulang','repeat','Mengulang persis kalimat pembuka pengunjung sebelumnya.'],['Si Tak Berkedip','noblink','Matanya tidak pernah berkedip.'],['Si Tertinggal','delay','Kedua kakinya melangkah bersamaan.'],['Si Pelupa','forget','Namanya berubah saat ditanya lagi.'],['Sang Pengamat','stare','Kepalanya terus menatap kamera keamanan.'],['Bayangan Terbalik','shdir','Bayangannya jatuh ke arah yang salah.'],['Si Bisu','mute','Bibirnya bergerak, tetapi tidak ada jawaban yang muncul di layar.'],['Si Akrab','familiar','Mengaku mengenal Anda.'],['Penumpang Kedua','shtwo','Ia punya dua bayangan.'],['Si Hampa','noshadow','Tidak punya bayangan.'],['Si Tak Tampak','nomirror','Tidak ada pantulan di kaca.'],['Sang Peluncur','glide','Bergerak tanpa melangkah.'],['Si Pengganti','swap','Warna bajunya berubah.'],['Si Tumbuh','grow','Tubuhnya perlahan meninggi.'],['Sang Bertanduk','horn','Bayangannya bertanduk.'],['Lantai Mustahil','floor','Ingin ke lantai yang tidak ada.'],['Sang Peramal','future','Meramalkan pintu lift akan terbuka sendiri.'],['Leher Putar','twist','Kepalanya sesekali berputar penuh.'],['Suara Ganda','doubletext','Kalimatnya muncul dua kali di layar, dengan jeda.']];
 const PS=[['Gugup','Sa-saya cuma mau keluar dari sini.'],['Tidak sabaran','Cepat, saya sudah menunggu lama.'],['Ramah','Halo! Syukurlah ada lift.'],['Pendiam','Boleh saya ikut.'],['Bingung','Ini lantai berapa, ya?'],['Kelelahan','Kaki saya sudah tidak kuat.'],['Curiga','Anda benar petugas keamanan?'],['Ketakutan','Tolong, ada yang mengikuti saya.']];
 const NM=['Rina','Budi','Sari','Agus','Dewi','Hendra','Maya','Joko','Putri','Fajar'];
 let A,ac;function snd(f,dur,type='sine',vol=.1,to){if(!A)return;const o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(A.destination);o.start();o.stop(t+dur)}
 let tw,calm=false;
 function noise1(dur,vol,freq){if(!A)return;const n=A.sampleRate*dur|0,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const o=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();o.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=vol;o.connect(f);f.connect(g);g.connect(A.destination);o.start()}
 function say(text,pitch,voice=true){clearInterval(tw);if(!voice){$('sub').textContent=text;talk=3;return}let i=0;talk=text.length*.045+.2;$('sub').textContent='';tw=setInterval(()=>{if(paused)return;$('sub').textContent=text.slice(0,++i);if(text[i-1]!=' ')noise1(.025,.35,1200+pitch*2200*(.9+Math.random()*.2));if(i>=text.length)clearInterval(tw)},45)}
+function sayEcho(text,pitch){
+clearInterval(tw);let i=0,wait=0,second=false;
+talk=text.length*.09+.8;$('sub').textContent='';
+tw=setInterval(()=>{
+if(paused)return;
+if(!second){
+$('sub').textContent=text.slice(0,++i);
+}else{
+$('sub').textContent=text+'  /  '+text.slice(0,++i);
+}
+if($('sub').textContent.slice(-1)!=' ')noise1(.025,.35,1200+pitch*2200*(.9+Math.random()*.2));
+if(i>=text.length){
+if(!second){if(++wait>=12){second=true;i=0}}
+else clearInterval(tw);
+}
+},45)
+}
 let state='menu',floor,saved,stops,door=0,target=0,timer=0,v=null,talk=0,last='Permisi, liftnya masih muat?',log=[],known=[],unused=[],yaw=0,pit=0,px=0,pz=2.2,zoom=0,paused=true,scare=0;
 const status=()=>$('stat').textContent=`Lantai ${floor} · Selamat ${saved}/10 · ${state=='move'?'Turun':state=='scare'?'??':v?'Ada pengunjung':'Menunggu'}`;
 function clearV(){if(v){S.remove(v.p.g,v.ref.g,...v.sh);v=null}}
 function spawn(){const bad=stops>1&&Math.random()<.35&&(floor-1)/3.5>(10-saved)*1.4;if(!unused.length)unused=AN.map((_,i)=>i);const an=bad?unused.splice(Math.random()*unused.length|0,1)[0]:-1,k=bad?AN[an][1]:'',ps=rnd(PS),
 d={skin:rnd([0xc99470,0xe3b592,0xa46f4f,0x8a5a40]),shirt:rnd([0x31506e,0x7a2f38,0x3f5f46,0xb08a3a,0xc8c4bc,0x2b2b34]),pants:rnd([0x1d2230,0x3a3f4a,0x54452f]),hair:rnd([0x14100e,0x2e1c10,0x5a3a22,0x777777]),style:Math.random()*4|0,wide:.88+Math.random()*.3,h:.92+Math.random()*.12};
 const p=person(d),ref=person(d),sh=[shadow(k=='horn'?sh1:sh0),shadow(sh0)];S.add(p.g,ref.g,...sh);p.g.position.set(.2,0,-8.5);
-v={p,ref,sh,an,k,d,name:rnd(NM),ps,q:0,asked:0,t:0,z:-4.3,pitch:.8+Math.random()*.5,enter:false};timer=45;say(k=='repeat'?last:ps[1],v.pitch,k!='mute');if(k=='mute')$('sub').textContent='…';last=k=='repeat'?last:ps[1]}
+const repeatLine=last;
+v={p,ref,sh,an,k,d,name:rnd(NM),ps,q:0,asked:0,t:0,z:-4.3,pitch:.8+Math.random()*.5,enter:false,repeatLine,swapDone:false,futureAt:-1,futureDone:false};
+timer=45;
+const intro=k=='repeat'?repeatLine:ps[1];
+if(k=='doubletext')sayEcho(intro,v.pitch);else say(intro,v.pitch,k!='mute');
+if(k=='mute'){$('sub').textContent='';talk=3}
+if(k!='repeat')last=ps[1]}
 function arrive(){state='stop';stops++;target=1;snd(880,1,'sine',.15);snd(660,1.4,'sine',.1);snd(70,1,'sawtooth',.05);if(floor<=1)return finish(saved>=10,saved>=10?'Lobi. Sepuluh manusia selamat karena Anda.':`Anda tiba di lobi dengan ${saved} dari 10 manusia.`);
 const m=marks.findIndex(x=>floor<=x);if(m>=0){const n=marks.splice(m,1)[0];snd(220,3,'sawtooth',.08,55);$('sub').textContent='';setTimeout(()=>{if(state=='stop')say({75:'Interkom: “Lantai ini sudah ditutup sejak sebelum dibangun.”',50:'Interkom: “Separuh jalan. Siapa yang berdiri di belakang Anda?”',25:'Interkom: “Kami menghitung sebelas penumpang.”'}[n],.3)},1500)}
 if(Math.random()<.12){say('Interkom: “Jangan hitung penumpang Anda.”',.3)}else spawn();status()}
@@ -134,8 +157,15 @@ function descend(){clearV();state='move';timer=3.5;say('',1,false);status()}
 function finish(win,text){state='end';paused=true;$('et').textContent=win?'Selamat':'Gagal';$('ep').textContent=text;$('end').classList.add('on')}
 function note(t){log.unshift(`Lantai ${floor}, ${v.name} (${v.ps[0]}): ${t}`)}
 $('ask').onclick=()=>{if(!v||state!='stop')return;const i=v.q++%3,k=v.k,again=v.asked>=3;v.asked++;let a=[`Nama saya ${v.name}.`,'Ke lobi, lantai 1.','Saya tadi belanja, lalu lampunya mati.'][i];
-if(k=='forget'&&i==0&&again)a='Nama saya… '+NM[(NM.indexOf(v.name)+3)%10]+'.';if(k=='floor'&&i==1)a='Lantai 113, tolong.';if(k=='familiar'&&i==2)a='Menunggu Anda. Kita pernah bertemu, kan?';if(k=='future'&&i==2)a='Saya ingat pintu ini nanti macet waktu Anda menangis.';if(k=='repeat'&&i==2)a=last;
-const q=['Siapa nama Anda?','Mau ke lantai berapa?','Sedang apa di sini?'][i];note(q+' “'+(k=='mute'?'(tanpa suara)':a)+'”');say(a,k=='pitch'&&again?.35:v.pitch,k!='mute');if(k=='mute')$('sub').textContent='…'};
+if(k=='forget'&&i==0&&again)a='Nama saya… '+NM[(NM.indexOf(v.name)+3)%10]+'.';
+if(k=='floor'&&i==1)a='Lantai 113, tolong.';
+if(k=='familiar'&&i==2)a='Kita pernah bertemu. Anda yang berjaga di sini kemarin, ingat?';
+if(k=='future'&&i==2){a='Pintunya akan terbuka sendiri sebentar lagi.';v.futureAt=2.5;}
+if(k=='repeat'&&i==2)a=v.repeatLine;
+if(k=='mute')a='';
+const q=['Siapa nama Anda?','Mau ke lantai berapa?','Sedang apa di sini?'][i];
+note(q+' “'+(k=='mute'?'(tidak ada jawaban di layar)':a)+'”');
+if(k=='mute'){$('sub').textContent='';talk=3}else if(k=='doubletext')sayEcho(a,v.pitch);else say(a,v.pitch,true)};
 $('let').onclick=()=>{if(v&&state=='stop'&&door>.8){v.enter=true;say('Terima kasih.',v.pitch,v.k!='mute')}};
 $('open').onclick=()=>{if(state=='stop'){target=1;snd(120,.8,'sawtooth',.06,200)}};
 $('close').onclick=()=>{if(state=='stop'){target=0;snd(200,.9,'sawtooth',.06,90)}};
@@ -186,9 +216,11 @@ let f=(keys.KeyW||0)-(keys.KeyS||0)-joy.y,s=(keys.KeyD||0)-(keys.KeyA||0)+joy.x,
 door+=Math.max(-dt*.8,Math.min(dt*.8,target-door));doors.forEach((d,i)=>d.position.x=(i?1:-1)*(.6+door*1.15));
 ambience(dt);halt-=dt;if(state=='move'){if(halt<=0)timer-=dt;if(timer>1.5&&timer<1.6&&halt<-20&&Math.random()<.04){halt=3;say('Interkom: “Lift berhenti di antara lantai. Jangan bergerak.”',.3);snd(40,2.5,'sawtooth',.12,25)}const next=Math.max(1,floor);if(timer<0&&door<.02){floor=Math.max(1,next-2-Math.random()*2|0);buildFloor(floor);floorLbl(floor);arrive()}}
 if(state=='stop'){if(door<.02&&target==0){if(v)note('pintu ditutup untuknya.');descend()}else if(v){timer-=dt;if(timer<0)v.enter=true}}
-if(v&&state=='stop'){v.t+=dt;const g=v.p.g,k=v.k,go=v.enter&&door>.4,tz=go?.9:v.z-(timer<15?-(15-timer)*.18:0),dz=tz-g.position.z,walk=Math.abs(dz)>.05;v.walking=walk;if(walk)g.position.z+=Math.sign(dz)*Math.min(Math.abs(dz),dt*1.2);g.position.x+=((go?0:.2)-g.position.x)*dt;
-if(k=='grow')g.scale.y=v.d.h*(1+Math.min(.3,v.t*.012));if(k=='swap'&&v.t>9)v.p.shirt.color.set(v.d.shirt==0x7a2f38?0x31506e:0x7a2f38);
-animate(v.p,v.t,walk,k);const r=v.ref.g;r.position.set(-3-g.position.x,0,g.position.z);r.scale.copy(g.scale);r.scale.x*=-1;r.visible=k!='nomirror';animate(v.ref,v.t,walk,k,true);
+if(v&&state=='stop'){v.t+=dt;
+if(v.k=='future'&&v.futureAt>=0&&!v.futureDone){v.futureAt-=dt;if(v.futureAt<=0){v.futureDone=true;target=1;snd(120,.7,'sawtooth',.06,200);}}
+const g=v.p.g,k=v.k,go=v.enter&&door>.4,tz=go?.9:v.z-(timer<15?-(15-timer)*.18:0),dz=tz-g.position.z,walk=Math.abs(dz)>.05;v.walking=walk;if(walk)g.position.z+=Math.sign(dz)*Math.min(Math.abs(dz),dt*1.2);g.position.x+=((go?0:.2)-g.position.x)*dt;
+if(k=='grow')g.scale.y=v.d.h*(1+Math.min(.3,v.t*.012));if(k=='swap'&&v.t>7&&!v.swapDone){v.p.shirt.color.set(v.d.shirt==0x7a2f38?0x31506e:0x7a2f38);v.swapDone=true;}
+animate(v.p,v.t,walk,k);const r=v.ref.g;r.position.set(-3-g.position.x,0,g.position.z);r.scale.copy(g.scale);r.scale.x*=-1;r.visible=k!='nomirror';animate(v.ref,Math.max(0,v.t-.85),walk,k,true);
 const h=v.sh;h[0].visible=k!='noshadow';h[1].visible=k=='shtwo';const dir=k=='shdir'?1:-1;h[0].position.set(g.position.x,.01,g.position.z+dir*.8);h[0].rotation.z=dir>0?Math.PI:0;h[1].position.set(g.position.x+.6,.012,g.position.z-.5);h[1].rotation.z=-.8;
 if(go&&g.position.z>.6)entered()}
 const fl=calm?1:halt>0?.05:Math.random()<.004?.15:1;cl.intensity=(cl.userData.base||1)*fl;li.intensity=.9*(fl<1?.4:1);beam.visible=fl==1;
