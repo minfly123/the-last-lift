@@ -220,7 +220,9 @@ if(v&&state=='stop'){v.t+=dt;
 if(v.k=='future'&&v.futureAt>=0&&!v.futureDone){v.futureAt-=dt;if(v.futureAt<=0){v.futureDone=true;target=1;snd(120,.7,'sawtooth',.06,200);}}
 const g=v.p.g,k=v.k,go=v.enter&&door>.4,tz=go?.9:v.z-(timer<15?-(15-timer)*.18:0),dz=tz-g.position.z,walk=Math.abs(dz)>.05;v.walking=walk;if(walk)g.position.z+=Math.sign(dz)*Math.min(Math.abs(dz),dt*1.2);g.position.x+=((go?0:.2)-g.position.x)*dt;
 if(k=='grow')g.scale.y=v.d.h*(1+Math.min(.3,v.t*.012));if(k=='swap'&&v.t>7&&!v.swapDone){v.p.shirt.color.set(v.d.shirt==0x7a2f38?0x31506e:0x7a2f38);v.swapDone=true;}
-animate(v.p,v.t,walk,k);const r=v.ref.g;r.position.set(-3-g.position.x,0,g.position.z);r.scale.copy(g.scale);r.scale.x*=-1;r.visible=k!='nomirror';animate(v.ref,Math.max(0,v.t-.85),walk,k,true);
+animate(v.p,v.t,walk,k);const r=v.ref.g;
+if(v.an<0){r.visible=true;r.position.set(-3-g.position.x,0,g.position.z);r.rotation.copy(g.rotation);r.scale.copy(g.scale);r.scale.x*=-1;animate(v.ref,v.t,walk,'',false)}
+else{r.visible=k!='nomirror';r.position.set(-3-g.position.x,0,g.position.z);r.rotation.copy(g.rotation);r.scale.copy(g.scale);r.scale.x*=-1;animate(v.ref,k=='mlag'?Math.max(0,v.t-.85):v.t,walk,k,true)}
 const h=v.sh;h[0].visible=k!='noshadow';h[1].visible=k=='shtwo';const dir=k=='shdir'?1:-1;h[0].position.set(g.position.x,.01,g.position.z+dir*.8);h[0].rotation.z=dir>0?Math.PI:0;h[1].position.set(g.position.x+.6,.012,g.position.z-.5);h[1].rotation.z=-.8;
 if(go&&g.position.z>.6)entered()}
 const fl=calm?1:halt>0?.05:Math.random()<.004?.15:1;cl.intensity=(cl.userData.base||1)*fl;li.intensity=.9*(fl<1?.4:1);beam.visible=fl==1;
